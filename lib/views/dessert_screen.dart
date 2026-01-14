@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:food_menu_app/constants.dart';
-import 'package:food_menu_app/models/food_model.dart';
-import 'package:food_menu_app/models/items_model.dart' show allFoods;
+import 'package:food_menu_app/app/core/values/constants.dart';
+import 'package:food_menu_app/app/data/models/food_model.dart';
+import 'package:food_menu_app/app/widgets/product_card_widget.dart';
+
+
 import 'package:food_menu_app/services/api_service.dart';
-import 'package:food_menu_app/widgets/product_card_widget.dart';
 
 class DessertScreen extends StatefulWidget {
   const DessertScreen({super.key});

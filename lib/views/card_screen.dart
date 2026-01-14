@@ -1,9 +1,13 @@
 
 import 'package:flutter/material.dart';
-import 'package:food_menu_app/constants.dart';
-import 'package:food_menu_app/controllers/cart_controller.dart';
+import 'package:food_menu_app/app/core/values/constants.dart';
+import 'package:food_menu_app/app/modules/cart/controllers/cart_controller.dart';
+
+import 'package:food_menu_app/app/routes/app_routes.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:food_menu_app/views/order_detail_screen.dart';
+
 
 class CardScreen extends StatefulWidget {
   const CardScreen({super.key});
@@ -309,13 +313,9 @@ class _CardScreenState extends State<CardScreen> {
                             height: 50,
                             child: ElevatedButton(
                               onPressed: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => OrderDetailScreen(
-                                      items: cartItems,
-                                    ),
-                                  ),
+                                Get.toNamed(
+                                  Routes.ORDER_DETAIL,
+                                  arguments: cartItems,
                                 );
                               },
                               style: ElevatedButton.styleFrom(

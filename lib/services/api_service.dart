@@ -1,11 +1,14 @@
 import 'dart:convert';
-import 'package:food_menu_app/models/food_model.dart';
+
+import 'package:food_menu_app/app/data/models/food_model.dart';
 import 'package:http/http.dart' as http;
 
 
+const String baseUrl = "http://10.0.2.2:8000/api";
+
 // 1. Create a function to fetch the data
 Future<List<Food>> getPopularFoods() async {
-  final response = await http.get(Uri.parse('http://10.0.2.2:8000/api/popularfoods'));
+  final response = await http.get(Uri.parse('$baseUrl/popularfoods'));
 
   if (response.statusCode == 200) {
     List<dynamic> body = json.decode(response.body);
@@ -20,7 +23,7 @@ Future<List<Food>> getPopularFoods() async {
 }
 
 Future<List<Food>> getAllMenu() async {
-  final response = await http.get(Uri.parse('http://10.0.2.2:8000/api/_all_foods'));
+  final response = await http.get(Uri.parse('$baseUrl/_all_foods'));
 
   if (response.statusCode == 200) {
     List<dynamic> body = json.decode(response.body);
@@ -35,7 +38,7 @@ Future<List<Food>> getAllMenu() async {
 }
 
 Future<List<Food>> getFoods() async {
-  final response = await http.get(Uri.parse('http://10.0.2.2:8000/api/foods'));
+  final response = await http.get(Uri.parse('$baseUrl/foods'));
 
   if (response.statusCode == 200) {
     List<dynamic> body = json.decode(response.body);
@@ -50,7 +53,7 @@ Future<List<Food>> getFoods() async {
 }
 
 Future<List<Food>> getDrinks() async {
-  final response = await http.get(Uri.parse('http://10.0.2.2:8000/api/drinks'));
+  final response = await http.get(Uri.parse('$baseUrl/drinks'));
 
   if (response.statusCode == 200) {
     List<dynamic> body = json.decode(response.body);
@@ -65,7 +68,7 @@ Future<List<Food>> getDrinks() async {
 }
 
 Future<List<Food>> getSnacks() async {
-  final response = await http.get(Uri.parse('http://10.0.2.2:8000/api/snacks'));
+  final response = await http.get(Uri.parse('$baseUrl/snacks'));
 
   if (response.statusCode == 200) {
     List<dynamic> body = json.decode(response.body);
@@ -80,7 +83,7 @@ Future<List<Food>> getSnacks() async {
 }
 
 Future<List<Food>> getDesserts() async {
-  final response = await http.get(Uri.parse('http://10.0.2.2:8000/api/desserts'));
+  final response = await http.get(Uri.parse('$baseUrl/desserts'));
 
   if (response.statusCode == 200) {
     List<dynamic> body = json.decode(response.body);
