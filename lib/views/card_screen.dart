@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:food_menu_app/app/core/values/constants.dart';
 import 'package:food_menu_app/app/modules/cart/controllers/cart_controller.dart';
@@ -7,7 +6,6 @@ import 'package:food_menu_app/app/routes/app_routes.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:google_fonts/google_fonts.dart';
-
 
 class CardScreen extends StatefulWidget {
   const CardScreen({super.key});
@@ -136,7 +134,10 @@ class _CardScreenState extends State<CardScreen> {
               ? Center(
                   child: Text(
                     "Your cart is empty",
-                    style: GoogleFonts.poppins(fontSize: 18, color: Colors.grey),
+                    style: GoogleFonts.poppins(
+                      fontSize: 18,
+                      color: Colors.grey,
+                    ),
                   ),
                 )
               : Column(
@@ -148,8 +149,9 @@ class _CardScreenState extends State<CardScreen> {
                           final item = cartItems[index];
                           // Safely resolve image and handle empty price
                           final imageUrl = item.food.image;
-                          final hasImage = imageUrl != null && imageUrl.isNotEmpty;
-                          
+                          final hasImage =
+                              imageUrl != null && imageUrl.isNotEmpty;
+
                           return Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 16),
                             child: Container(
@@ -166,7 +168,9 @@ class _CardScreenState extends State<CardScreen> {
                               child: Row(
                                 children: [
                                   Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 14,
+                                    ),
                                     child: Container(
                                       height: 80,
                                       width: 80,
@@ -175,25 +179,41 @@ class _CardScreenState extends State<CardScreen> {
                                         color: Colors.white,
                                       ),
                                       child: ClipRRect(
-                                        borderRadius: BorderRadiusGeometry.circular(10),
-                                        child: hasImage 
-                                          ? Image.network(
-                                              imageUrl,
-                                              fit: BoxFit.cover,
-                                              errorBuilder: (context, error, stackTrace) {
-                                                return const Icon(Icons.image_not_supported, color: Colors.grey);
-                                              },
-                                            )
-                                          : const Icon(Icons.fastfood, color: Colors.grey),
+                                        borderRadius:
+                                            BorderRadiusGeometry.circular(10),
+                                        child: hasImage
+                                            ? Image.network(
+                                                imageUrl,
+                                                fit: BoxFit.cover,
+                                                errorBuilder:
+                                                    (
+                                                      context,
+                                                      error,
+                                                      stackTrace,
+                                                    ) {
+                                                      return const Icon(
+                                                        Icons
+                                                            .image_not_supported,
+                                                        color: Colors.grey,
+                                                      );
+                                                    },
+                                              )
+                                            : const Icon(
+                                                Icons.fastfood,
+                                                color: Colors.grey,
+                                              ),
                                       ),
                                     ),
                                   ),
                                   Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceAround,
                                     children: [
                                       Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
                                           Text(
                                             item.food.name ?? "Unknown Food",
@@ -211,8 +231,10 @@ class _CardScreenState extends State<CardScreen> {
                                               ),
                                               const SizedBox(width: 4),
                                               Text(
-                                                item.food.duration ?? "No Duration",
-                                                style: AppTextStyles.foodDescription
+                                                item.food.duration ??
+                                                    "No Duration",
+                                                style: AppTextStyles
+                                                    .foodDescription
                                                     .copyWith(fontSize: 12),
                                               ),
                                             ],
@@ -237,7 +259,8 @@ class _CardScreenState extends State<CardScreen> {
                                           icon: Icons.remove_outlined,
                                           color: activeOrange,
                                           onTap: () {
-                                            CartController.instance.decrementQuantity(item);
+                                            CartController.instance
+                                                .decrementQuantity(item);
                                           },
                                         ),
                                         Padding(
@@ -274,8 +297,10 @@ class _CardScreenState extends State<CardScreen> {
                       ),
                     ),
                     Container(
-                      padding:
-                          const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 24,
+                      ),
                       decoration: const BoxDecoration(
                         color: Colors.white,
                         border: Border(
@@ -303,7 +328,7 @@ class _CardScreenState extends State<CardScreen> {
                                 style: GoogleFonts.poppins(
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
-                                  color: Colors.black,
+                                  color: const Color(0xFFFF6B00),
                                 ),
                               ),
                             ],

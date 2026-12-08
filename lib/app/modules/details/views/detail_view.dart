@@ -21,6 +21,7 @@ class _DetailViewState extends State<DetailView> {
     return Scaffold(
       backgroundColor: Colors.white,
       body: SingleChildScrollView(
+        padding: const EdgeInsets.only(bottom: 24),
         child: Column(
           children: [
             Stack(
@@ -32,21 +33,29 @@ class _DetailViewState extends State<DetailView> {
                     image: DecorationImage(
                       image: item.image != null && item.image!.isNotEmpty
                           ? NetworkImage(item.image!)
-                          : const NetworkImage('https://via.placeholder.com/300'),
+                          : const NetworkImage(
+                              'https://via.placeholder.com/300',
+                            ),
                       fit: BoxFit.cover,
                     ),
                   ),
                 ),
                 SafeArea(
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         CircleAvatar(
                           backgroundColor: Colors.white,
                           child: IconButton(
-                            icon: const Icon(Icons.arrow_back, color: Colors.black),
+                            icon: const Icon(
+                              Icons.arrow_back,
+                              color: Colors.black,
+                            ),
                             onPressed: () => Get.back(),
                           ),
                         ),
@@ -54,7 +63,10 @@ class _DetailViewState extends State<DetailView> {
                           backgroundColor: Colors.white,
                           child: IconButton(
                             icon: const CartBadge(
-                              child: Icon(Icons.shopping_bag_outlined, color: Colors.black),
+                              child: Icon(
+                                Icons.shopping_bag_outlined,
+                                color: Colors.black,
+                              ),
                             ),
                             onPressed: () => Get.toNamed(Routes.CART),
                           ),
@@ -76,7 +88,10 @@ class _DetailViewState extends State<DetailView> {
                       Expanded(
                         child: Text(
                           item.name ?? "Unknown",
-                          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                          style: const TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                       Text(
@@ -94,11 +109,21 @@ class _DetailViewState extends State<DetailView> {
                     children: [
                       const Icon(Icons.star, color: Colors.orange, size: 20),
                       const SizedBox(width: 4),
-                      Text("${item.rating ?? 4.5} (Rating)", style: const TextStyle(fontSize: 16)),
+                      Text(
+                        "${item.rating ?? 4.5} (Rating)",
+                        style: const TextStyle(fontSize: 16),
+                      ),
                       const SizedBox(width: 20),
-                      const Icon(Icons.access_time, color: Colors.grey, size: 20),
+                      const Icon(
+                        Icons.access_time,
+                        color: Colors.grey,
+                        size: 20,
+                      ),
                       const SizedBox(width: 4),
-                      Text(item.duration ?? "20-30 min", style: const TextStyle(fontSize: 16)),
+                      Text(
+                        item.duration ?? "20-30 min",
+                        style: const TextStyle(fontSize: 16),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 20),
@@ -111,64 +136,108 @@ class _DetailViewState extends State<DetailView> {
                     item.description ?? "No description available",
                     style: TextStyle(fontSize: 16, color: Colors.grey[600]),
                   ),
-                  const SizedBox(height: 30),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        children: [
-                          _buildQuantityBtn(Icons.remove_circle_outline, () {
-                            if (quantity > 1) setState(() => quantity--);
-                          }),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 20),
-                            child: Text("$quantity", style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-                          ),
-                          _buildQuantityBtn(Icons.add, () {
-                            setState(() => quantity++);
-                          }),
-                        ],
-                      ),
-                      ElevatedButton(
-                        onPressed: () {
-                          Get.find<CartController>().addToCart(item, quantity: quantity);
-                          Get.snackbar(
-                            "Success",
-                            "Added ${item.name} to cart",
-                            snackPosition: SnackPosition.BOTTOM,
-                            backgroundColor: Colors.green,
-                            colorText: Colors.white,
-                          );
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFFFF6B00),
-                          padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                        ),
-                        child: const Text("Add to Cart", style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 20),
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      onPressed: () {
-                        Get.find<CartController>().addToCart(item, quantity: quantity);
-                        Get.toNamed(Routes.CART);
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.black,
-                        padding: const EdgeInsets.symmetric(vertical: 15),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                      ),
-                      child: const Text("Order Now", style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
-                    ),
-                  ),
                 ],
               ),
             ),
           ],
+        ),
+      ),
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.08),
+                blurRadius: 10,
+                offset: const Offset(0, -3),
+              ),
+            ],
+          ),
+          child: Row(
+            children: [
+              _buildQuantityBtn(Icons.remove_circle_outline, () {
+                if (quantity > 1) setState(() => quantity--);
+              }),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: Text(
+                  "$quantity",
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              _buildQuantityBtn(Icons.add, () {
+                setState(() => quantity++);
+              }),
+              const SizedBox(width: 8),
+              Expanded(
+                child: ElevatedButton(
+                  onPressed: () {
+                    Get.find<CartController>().addToCart(
+                      item,
+                      quantity: quantity,
+                    );
+                    Get.snackbar(
+                      "Success",
+                      "Added ${item.name} to cart",
+                      snackPosition: SnackPosition.BOTTOM,
+                      backgroundColor: Colors.green,
+                      colorText: Colors.white,
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFFF6B00),
+                    padding: const EdgeInsets.symmetric(vertical: 15),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: const Text(
+                    "Add to Cart",
+                    maxLines: 1,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: ElevatedButton(
+                  onPressed: () {
+                    Get.find<CartController>().addToCart(
+                      item,
+                      quantity: quantity,
+                    );
+                    Get.toNamed(Routes.CART);
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.black,
+                    padding: const EdgeInsets.symmetric(vertical: 15),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: const Text(
+                    "Order Now",
+                    maxLines: 1,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -1,98 +1,15 @@
-import 'dart:convert';
-
 import 'package:food_menu_app/app/data/models/food_model.dart';
-import 'package:http/http.dart' as http;
+import 'package:food_menu_app/app/data/services/api_service.dart' as app_api;
 
+// Backwards-compatible wrappers for the older screens in lib/views.
+Future<List<Food>> getPopularFoods() => app_api.ApiService.getPopularFoods();
 
-const String baseUrl = "http://10.0.2.2:8000/api";
+Future<List<Food>> getAllMenu() => app_api.ApiService.getAllMenu();
 
-// 1. Create a function to fetch the data
-Future<List<Food>> getPopularFoods() async {
-  final response = await http.get(Uri.parse('$baseUrl/popularfoods'));
+Future<List<Food>> getFoods() => app_api.ApiService.getFoods();
 
-  if (response.statusCode == 200) {
-    List<dynamic> body = json.decode(response.body);
-    
-    // 2. Map the JSON to your Food model
-    List<Food> foods = body.map((dynamic item) => Food.fromJson(item)).toList();
-    
-    return foods;
-  } else {
-    throw "Failed to load food list";
-  }
-}
+Future<List<Food>> getDrinks() => app_api.ApiService.getDrinks();
 
-Future<List<Food>> getAllMenu() async {
-  final response = await http.get(Uri.parse('$baseUrl/_all_foods'));
+Future<List<Food>> getSnacks() => app_api.ApiService.getSnacks();
 
-  if (response.statusCode == 200) {
-    List<dynamic> body = json.decode(response.body);
-    
-    // 2. Map the JSON to your Food model
-    List<Food> foods = body.map((dynamic item) => Food.fromJson(item)).toList();
-    
-    return foods;
-  } else {
-    throw "Failed to load food list";
-  }
-}
-
-Future<List<Food>> getFoods() async {
-  final response = await http.get(Uri.parse('$baseUrl/foods'));
-
-  if (response.statusCode == 200) {
-    List<dynamic> body = json.decode(response.body);
-    
-    // 2. Map the JSON to your Food model
-    List<Food> foods = body.map((dynamic item) => Food.fromJson(item)).toList();
-    
-    return foods;
-  } else {
-    throw "Failed to load food list";
-  }
-}
-
-Future<List<Food>> getDrinks() async {
-  final response = await http.get(Uri.parse('$baseUrl/drinks'));
-
-  if (response.statusCode == 200) {
-    List<dynamic> body = json.decode(response.body);
-    
-    // 2. Map the JSON to your Food model
-    List<Food> foods = body.map((dynamic item) => Food.fromJson(item)).toList();
-    
-    return foods;
-  } else {
-    throw "Failed to load food list";
-  }
-}
-
-Future<List<Food>> getSnacks() async {
-  final response = await http.get(Uri.parse('$baseUrl/snacks'));
-
-  if (response.statusCode == 200) {
-    List<dynamic> body = json.decode(response.body);
-    
-    // 2. Map the JSON to your Food model
-    List<Food> foods = body.map((dynamic item) => Food.fromJson(item)).toList();
-    
-    return foods;
-  } else {
-    throw "Failed to load food list";
-  }
-}
-
-Future<List<Food>> getDesserts() async {
-  final response = await http.get(Uri.parse('$baseUrl/desserts'));
-
-  if (response.statusCode == 200) {
-    List<dynamic> body = json.decode(response.body);
-    
-    // 2. Map the JSON to your Food model
-    List<Food> foods = body.map((dynamic item) => Food.fromJson(item)).toList();
-    
-    return foods;
-  } else {
-    throw "Failed to load food list";
-  }
-}
+Future<List<Food>> getDesserts() => app_api.ApiService.getDesserts();
